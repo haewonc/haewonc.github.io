@@ -1,12 +1,17 @@
 ---
 layout: post
 title: "GPT memorizes blatantly but..."
-date: 2026-11-27 02:00:00 +0000
-description: "Testing GPT docking against specialized models"
-tags: docking
+date: 2026-11-27 15:30:00 -0500
+tags: protein, docking, gpt
 categories: research
 published: true
 related_posts: false
+toc:
+  sidebar: right
+_styles: |
+  .container[role="main"] {
+    max-width: 1000px;
+  }
 ---
 
 <link rel="stylesheet" href="{{ '/assets/structure-carousels.css' | relative_url }}">
@@ -38,7 +43,7 @@ GPT 6 Astra **did outperform** DiffDock-L on this subset, and to my surprise, it
 <!-- POSEBUSTERS_JOINT_COMPARISON_BEGIN -->
 <div id="posebusters-success"></div>
 {% include figure.liquid path="assets/img/docking-recall/posebusters_joint_success.png" class="img-fluid rounded" zoomable=true %}
-<div class="caption">Success rates of confidence top-1 sample (DiffDock, ESMFold2, and GNING generates 10, 5, and 40 samples, respectively). Astra is prompted to propose one pose.</div>
+<div class="caption">Success rates of confidence top-1 sample (DiffDock, ESMFold2, and GNINA generate 10, 5, and 40 samples, respectively). Astra is prompted to propose one pose. Some cases include multiple copies of protein and/or ligands; We use the lowest ligand RMSD across the supplied reference copies, following PoseBusters’ reference handling.</div>
 <!-- POSEBUSTERS_JOINT_COMPARISON_END -->
 
 <div class="structure-carousel" data-benchmark="posebusters" data-default-case="7AN5_RDH">
@@ -60,13 +65,13 @@ For example:
 <div id="posebusters-recall"></div>
 <div class="recall-carousel" data-manifest="{{ '/assets/recall_visual_examples/manifest.json' | relative_url }}"></div>
 
-These are Astra's own words verbatim. (This is its own explanation, not hidden internal reasoning.)
+These are Astra's own words verbatim. (own explanation, not hidden internal reasoning.)
 
 ### **OpenBind tests generalization**
 
-Now I wanted to test more low-homology, post training cutoff protein. PoseBusters cases was not particularly selected for low homology; 40 of 40 are deposited in PDB before GPT 6's training cutoff, and 11 of 40 before ESMFold2's training cutoff too.
+Now I wanted to test more low homology, post training cutoff complexes. PoseBusters was not particularly filtered for low homology; 40 of 40 are deposited in PDB before GPT 6's training cutoff, and 11 of 40 before ESMFold2's training cutoff too.
 
-So I turned to [OpenBind](https://openbind.uk/news/blog-openbinds-first-release-a-structure-affinity-dataset-for-structure-based-ai/) (released May 5, 2026), contains 925 crystallographic binding events to CVA16 2A protease across 699 compounds. OpenBind also reports low pocket similarity to public structures predating the usual training cutoff of cofolding models.
+So I turned to [OpenBind](https://openbind.uk/news/blog-openbinds-first-release-a-structure-affinity-dataset-for-structure-based-ai/) (released May 5, 2026), which contains 925 crystallographic binding events to CVA16 2A protease across 699 compounds. OpenBind also reports low pocket similarity to public structures predating the usual training cutoff of cofolding models.
 
 I chose 50 compounds to cover the most diverse ligand placements and binding regions in the available set.
 
@@ -107,9 +112,9 @@ More spread is not automatically useful. But in x0473a, Astra's first choice is 
 
 ### **Can general foundation models offer better inference-time scaling?**
 
-Even when formulated as diffusion models, current cofolding models often collapse to similar (wrong) poses, limiting inference-time scaling. These cofolding models can be steered too, but Astra already shows a bit more diversity by searching for pockets from first principles, and can be easily prompted to explore even more diverse hypotheses.
+Even being formulated as diffusion models, current cofolding models often collapse to similar (wrong) poses, limiting inference-time scaling. These cofolding models could be steered, but Astra already shows a bit more diversity by searching for pockets from the first principles, and can be prompted to explore even more diverse hypotheses.
 
-So what if we scale that up? I asked Astra for 100 ranked poses with a higher token budget, and as a baseline ran AF3 with 20 seeds × 5 samples, on ten randomly selected compounds where AF3's original apo confidence top-1 failed.
+So what if we scale that up? I asked Astra for 100 ranked poses with a higher token budget, and as a baseline ran AF3 with 20 seeds × 5 samples, on ten randomly selected OpenBind compounds where AF3's original apo confidence top-1 failed. This is cross-docking (no receptor holo structure given).
 
 <!-- OPENBIND_ITS_COMPARISON_BEGIN -->
 
@@ -130,17 +135,19 @@ Still, this is all oracle top-1 and ranking is poor for both Astra and AF3.
 
 ### **Remarks**
 
-Yes, they all memorize, and generalization is still a problem. No joke, I would expect a trillion-parameter model to memorize more than a (hundred or ten) million-parameter one.
+Yes, they all memorize, and generalization is still a problem. No joke, I would expect a trillion parameter model to memorize more than a (hundred or ten) million parameter one.
 
-But the OpenBind results make me more convinced of GPT-6's capabilities. They suggest it can combine memorization with biophysical reasoning. 
-When it memorizes, it shows, and it can be prompted to not to do so. 🤨
+But the OpenBind results make me more convinced of GPT-6's capabilities. They suggest it can combine memorization with biophysical reasoning.
+When it memorizes, it shows, and it can be prompted to not to do so. Hmm 🤨
 
 ### **Data**
 
 All predictions, traces, and code are available on [Hugging Face](https://huggingface.co/datasets/haewonc/gpt6-docking-study).
 
+---
+
 [^pb-budget]: This is a small subset, and I also used a lower token budget: Astra xhigh with 15 minutes per case. The runs averaged 29k completion tokens per case, roughly a third of the high budget GPT-6 point plotted in the paper's Figure 25.
-[^esmfold2]: no MSA, 20 loops, 68 steps after truncation.
+[^esmfold2]: no MSA, 20 loops, 68 diffusion steps after truncation.
 [^cofolding]: ESMFold2 is doing well given that it receives only the protein sequence and ligand, **without the holo structure**. It also has better local interaction accuracy: 0.890 median lDDT-PLI, versus 0.807 for Astra.
 [^gnina]: Searching 25 Å box centered at native pocket following OpenBind
 [^detail]: GNINA proposes the ten highest-ranked of 40 generated poses. ESMFold2 and AF3 predict 2 seeds × 5 diffusion samples.

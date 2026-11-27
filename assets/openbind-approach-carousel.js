@@ -170,7 +170,9 @@
       const item = (manifest.cases || []).find((entry) => entry.case_id === spec.id && entry.status === "ready");
       const card = make("section", "approach-pair-card");
       card.dataset.caseId = spec.id;
-      card.append(make("h3", "approach-pair-title", spec.title));
+      const title = make("h3", "approach-pair-title", spec.title);
+      title.setAttribute("data-toc-skip", "");
+      card.append(title);
       if (!item) {
         card.append(make("p", "approach-status", "Reviewed example unavailable."));
         return card;

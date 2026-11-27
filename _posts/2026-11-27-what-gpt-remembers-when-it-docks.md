@@ -81,7 +81,7 @@ I chose 50 compounds to cover the most diverse ligand placements and binding reg
 
 Here I also wanted to check two things too:
 
-1. Compare **redocking**—holo receptor provided, or a holo template for AF3—with **cross-docking**—apo receptor provided, or a no template for AF3 and ESMFold2.
+1. Compare **redocking**—holo receptor provided, or a holo template for AF3—with **cross-docking**—apo receptor provided, or a no template for AF3 and ESMFold2.[^docking-settings]
 2. Ask Astra to **propose 10 poses with confidence**, and compare **oracle top-1 and confidence top-1**. GNINA, AF3, DiffDock, and ESMFold2 also predict 10 structures.[^detail]
 
 <!-- OPENBIND_REGIME_COMPARISON_BEGIN -->
@@ -92,7 +92,7 @@ Here I also wanted to check two things too:
 
 <!-- OPENBIND_REGIME_COMPARISON_END -->
 
-Astra performs surprisingly well compared with what I expected, but it is still below AF3 here, especially for apo docking.
+Astra performs surprisingly well compared with what I expected, but it is still below baselines, especially for apo docking.
 
 In 1 of 50 redocking reports, Astra recognized a 2A-protease-like family and explicitly used that association to guide additional sampling near the catalytic site. But this ligand binds somewhere else, so Astra doesn't get it right though.
 
@@ -100,7 +100,7 @@ In many other reports, it instead explicitly says that it used **no specific pro
 
 <div id="openbind-approaches" class="openbind-approach-pair"></div>
 
-The thing that also caught my attention was **oracle ≫ confidence top-1 for Astra**. For redocking, success goes from 6/50 for its first choice to 16/50 for the best of ten. For apo, it goes from 1/50 to 6/50.
+But the thing that caught my attention was **oracle ≫ confidence top-1 for Astra**. For redocking, success goes from 6/50 for its first choice to 16/50 for the best of ten. For apo, it goes from 1/50 to 6/50.
 
 I looked at the structures, and Astra's predictions were much more spread out than DiffDock and ESMFold2.
 
@@ -150,4 +150,5 @@ All predictions, traces, and code are available on [Hugging Face](https://huggin
 [^esmfold2]: no MSA, 20 loops, 68 diffusion steps after truncation.
 [^cofolding]: ESMFold2 is doing well given that it receives only the protein sequence and ligand, **without the holo structure**. It also has better local interaction accuracy: 0.890 median lDDT-PLI, versus 0.807 for Astra.
 [^gnina]: Searching 25 Å box centered at native pocket following OpenBind
+[^docking-settings]: This distinction arguably makes for a fairer comparison than what I did for PoseBusters: directly comparing GNINA/GPT, which receive the holo structure, to cofolding models that receive only the protein sequence and ligand.
 [^detail]: GNINA proposes the ten highest-ranked of 40 generated poses. ESMFold2 and AF3 predict 2 seeds × 5 diffusion samples.

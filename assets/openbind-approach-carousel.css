@@ -1,0 +1,285 @@
+.openbind-approach-carousel {
+  font:
+    17px/1.5 Helvetica,
+    Arial,
+    sans-serif;
+  color: #202628;
+  margin: 18px 0 28px;
+  max-width: 100%;
+  outline-offset: 4px;
+}
+.openbind-approach-carousel * {
+  box-sizing: border-box;
+}
+.openbind-approach-carousel [hidden] {
+  display: none !important;
+}
+.approach-controls {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.approach-controls button,
+.approach-controls select {
+  font:
+    16px/1.35 Helvetica,
+    Arial,
+    sans-serif;
+  min-height: 40px;
+  padding: 7px 10px;
+  background: #fff;
+  border: 1px solid #bdc6c8;
+  border-radius: 4px;
+  color: #202628;
+}
+.approach-controls button {
+  cursor: pointer;
+  white-space: nowrap;
+}
+.approach-controls button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.approach-controls select {
+  flex: 1;
+  min-width: 180px;
+  max-width: 100%;
+}
+.approach-counter {
+  font:
+    16px Helvetica,
+    Arial,
+    sans-serif;
+  white-space: nowrap;
+  color: #59666a;
+}
+.approach-controls button:focus-visible,
+.approach-controls select:focus-visible,
+.openbind-approach-carousel a:focus-visible {
+  outline: 2px solid #23797c;
+  outline-offset: 3px;
+}
+.approach-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 24px;
+  align-items: start;
+}
+.approach-visual {
+  min-width: 0;
+}
+.approach-zoom {
+  display: block;
+  cursor: zoom-in;
+}
+.approach-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 720px;
+  object-fit: contain;
+  margin: 0 !important;
+  border: 0 !important;
+}
+.approach-status {
+  padding: 12px;
+  background: #f7f8f8;
+  text-align: center;
+}
+.approach-annotation {
+  font:
+    14px/1.45 Helvetica,
+    Arial,
+    sans-serif;
+  color: #59666a;
+  margin: 8px 0 !important;
+}
+.approach-title {
+  font:
+    bold 20px/1.3 Helvetica,
+    Arial,
+    sans-serif !important;
+  margin: 0 0 8px !important;
+}
+.approach-stats {
+  font:
+    16px/1.5 Helvetica,
+    Arial,
+    sans-serif;
+  margin: 0 0 4px !important;
+  font-variant-numeric: tabular-nums;
+}
+.approach-outcome {
+  font:
+    15px/1.4 Helvetica,
+    Arial,
+    sans-serif;
+  color: #59666a;
+  margin: 0 0 16px !important;
+}
+.approach-quote-title {
+  font:
+    14px/1.4 Helvetica,
+    Arial,
+    sans-serif;
+  color: #59666a;
+  margin: 0 0 7px !important;
+}
+.approach-author-note {
+  font:
+    18px/1.45 Helvetica,
+    Arial,
+    sans-serif;
+  margin: 12px 0 8px !important;
+  color: #202628;
+}
+.approach-context {
+  font:
+    15px/1.45 Helvetica,
+    Arial,
+    sans-serif;
+  margin: 0 0 5px !important;
+  color: #526066;
+}
+.approach-reference {
+  display: inline-block;
+  font:
+    14px/1.4 Helvetica,
+    Arial,
+    sans-serif;
+  margin-bottom: 17px;
+}
+.approach-quotes blockquote {
+  font:
+    17px/1.5 Helvetica,
+    Arial,
+    sans-serif;
+  border-left: 3px solid #4b2e83;
+  padding: 0 0 0 12px;
+  margin: 0 0 12px !important;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #202628;
+}
+.approach-report,
+.approach-details,
+.approach-all {
+  font:
+    14px/1.5 Helvetica,
+    Arial,
+    sans-serif;
+}
+.approach-details {
+  margin-top: 12px;
+}
+.approach-details summary {
+  cursor: pointer;
+}
+.approach-details p {
+  font:
+    14px/1.5 Helvetica,
+    Arial,
+    sans-serif;
+  margin: 7px 0 !important;
+}
+.approach-all {
+  display: block;
+  margin-top: 14px;
+}
+.openbind-approach-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+  font:
+    17px/1.5 Helvetica,
+    Arial,
+    sans-serif;
+  color: #202628;
+  margin: 20px 0 30px;
+  max-width: 100%;
+}
+.openbind-approach-pair * {
+  box-sizing: border-box;
+}
+.approach-pair-card {
+  min-width: 0;
+}
+.approach-pair-title {
+  font:
+    bold 19px/1.35 Helvetica,
+    Arial,
+    sans-serif !important;
+  margin: 0 0 7px !important;
+}
+.approach-pair-card .approach-stats {
+  font-size: 14px;
+  min-height: 42px;
+}
+.approach-pair-image {
+  display: block;
+  width: 100%;
+  height: 330px;
+  object-fit: contain;
+  margin: 0 !important;
+  border: 0 !important;
+  background: #fff;
+}
+.approach-pair-card .approach-annotation {
+  min-height: 62px;
+}
+.approach-pair-card .approach-quotes blockquote {
+  font-size: 16px;
+}
+.approach-pair-card .approach-author-note {
+  font-size: 17px;
+}
+.approach-pair-card .approach-details a {
+  display: block;
+  margin-top: 6px;
+}
+.openbind-approach-pair a:focus-visible {
+  outline: 2px solid #23797c;
+  outline-offset: 3px;
+}
+@media (max-width: 720px) {
+  .approach-layout {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .approach-image {
+    max-height: 65vh;
+  }
+  .approach-controls {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 7px;
+  }
+  .approach-controls select {
+    grid-column: 1/-1;
+    grid-row: 1;
+    width: 100%;
+    min-width: 0;
+  }
+  .approach-counter {
+    text-align: center;
+  }
+  .approach-controls button {
+    font-size: 15px;
+  }
+}
+@media (max-width: 720px) {
+  .openbind-approach-pair {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .approach-pair-image {
+    height: auto;
+    max-height: 65vh;
+  }
+  .approach-pair-card .approach-stats,
+  .approach-pair-card .approach-annotation {
+    min-height: 0;
+  }
+}

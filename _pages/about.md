@@ -23,7 +23,7 @@ I did my Bachelor's in CS at <a href='https://cs.kaist.ac.kr/'>KAIST</a> ğŸ‡°ğŸ‡
 - Generative models for protein design, structure prediction, and dynamics
 - Understanding the learning, representations, and generalization of biological foundation models
 
-This past summer, I had a great time interning at Generate. I'm also seeking internship summer 2027.
+This past summer, I had a great time interning at Generate.
 
 <!-- Put your address / P.O. box / other info right below your picture. You can also disable any these elements by editing `profile` property of the YAML header of your `_pages/about.md`. Edit `_bibliography/papers.bib` and Jekyll will render your [publications page](/al-folio/publications/) automatically.
 

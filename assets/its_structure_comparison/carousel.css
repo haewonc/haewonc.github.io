@@ -1,0 +1,107 @@
+.its-structure-carousel {
+  font:
+    17px/1.5 Helvetica,
+    Arial,
+    sans-serif;
+  color: #202628;
+  margin: 18px 0 28px;
+  max-width: 100%;
+  outline-offset: 4px;
+}
+.its-structure-carousel * {
+  box-sizing: border-box;
+}
+.its-structure-carousel [hidden] {
+  display: none !important;
+}
+.its-controls {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.its-controls button,
+.its-controls select {
+  font:
+    16px/1.35 Helvetica,
+    Arial,
+    sans-serif;
+  min-height: 40px;
+  padding: 7px 10px;
+  border: 1px solid #bdc6c8;
+  border-radius: 4px;
+  background: white;
+  color: #202628;
+}
+.its-controls button {
+  cursor: pointer;
+  white-space: nowrap;
+}
+.its-controls button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.its-controls select {
+  flex: 1;
+  min-width: 180px;
+  max-width: 100%;
+}
+.its-counter {
+  font-size: 16px;
+  color: #59666a;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.its-zoom {
+  display: block;
+  cursor: zoom-in;
+}
+.its-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  margin: 0 !important;
+  border: 0 !important;
+}
+.its-status {
+  padding: 28px 14px;
+  background: #f7f8f8;
+  color: #566468;
+  text-align: center;
+}
+.its-progress,
+.its-caption {
+  font:
+    15px/1.45 Helvetica,
+    Arial,
+    sans-serif;
+  color: #59666a;
+  margin: 8px 0 !important;
+}
+.its-controls button:focus-visible,
+.its-controls select:focus-visible,
+.its-structure-carousel a:focus-visible {
+  outline: 2px solid #23797c;
+  outline-offset: 3px;
+}
+@media (max-width: 520px) {
+  .its-controls {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 7px;
+  }
+  .its-controls select {
+    grid-column: 1/-1;
+    grid-row: 1;
+    width: 100%;
+    min-width: 0;
+  }
+  .its-counter {
+    text-align: center;
+  }
+  .its-controls button {
+    font-size: 15px;
+  }
+}

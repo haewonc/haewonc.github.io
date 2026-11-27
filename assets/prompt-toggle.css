@@ -1,0 +1,28 @@
+.astra-prompt {
+  margin: 24px 0;
+  padding: 12px 0;
+  border-top: 1px solid #e5e4e9;
+  border-bottom: 1px solid #e5e4e9;
+  font-family: Helvetica, Arial, sans-serif;
+}
+.astra-prompt summary {
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: 600;
+}
+.astra-prompt p {
+  font-size: 16px;
+}
+.astra-prompt .prompt-text {
+  font:
+    16px/1.55 Helvetica,
+    Arial,
+    sans-serif;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 65vh;
+  overflow: auto;
+  padding: 18px;
+  background: #f7f7f8;
+  color: #222631;
+}

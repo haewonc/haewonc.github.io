@@ -69,9 +69,9 @@ These are Astra's own words verbatim. (own explanation, not hidden internal reas
 
 ### **OpenBind tests generalization**
 
-Now I wanted to test more low homology, post training cutoff complexes. PoseBusters was not particularly filtered for low homology; 40 of 40 are deposited in PDB before GPT 6's training cutoff, and 11 of 40 before ESMFold2's training cutoff too.
+Now I wanted to test more low homology, post training cutoff complexes. PoseBusters was not particularly filtered for low homology; 40 of 40 are deposited in PDB before GPT 6 Astra's training cutoff, and 11 of 40 before ESMFold2's training cutoff too. 
 
-So I turned to [OpenBind](https://openbind.uk/news/blog-openbinds-first-release-a-structure-affinity-dataset-for-structure-based-ai/) (released May 5, 2026), which contains 925 crystallographic binding events to CVA16 2A protease across 699 compounds. OpenBind also reports low pocket similarity to public structures predating the usual training cutoff of cofolding models.
+So I turned to [OpenBind](https://openbind.uk/news/blog-openbinds-first-release-a-structure-affinity-dataset-for-structure-based-ai/), which contains 925 crystallographic binding events to CVA16 2A protease across 699 compounds. OpenBind released this dataset in May 2026, after Astra's cutoff, although many underlying structures were already public in the PDB in 2024-2025. However OpenBind reports low pocket similarity to public structures predating the usual training cutoff of cofolding models.
 
 I chose 50 compounds to cover the most diverse ligand placements and binding regions in the available set.
 

@@ -23,7 +23,7 @@ related_posts: false
 <script src="{{ '/assets/its_structure_comparison/manifest.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/its_structure_comparison/carousel.js' | relative_url }}" defer></script>
 
-I was initially not super convinced by [GPT-6's protein biology results](https://cdn.openai.com/pdf/gpt-6-a-universal-foundation-model-for-protein-biology.pdf). People were pointing out that some capabilities were compared with weaker baselines, or that leakage through homologous proteins had not been sufficiently handled. I felt similarly looking at the docking results. PoseBusters could be included in the training corpora of GPT. The docking comparison lacked cofolding baselines like AF3 or ESMFold2, or a simpler baseline like GNINA.
+I was initially not super convinced by [GPT-6's protein biology results](https://cdn.openai.com/pdf/gpt-6-a-universal-foundation-model-for-protein-biology.pdf). People were pointing out that some capabilities were compared with weaker baselines, or that the leakage through homologous proteins had not been sufficiently handled. I felt similarly looking at the docking results. PoseBusters could be included in the training corpora of GPT, the docking comparison lacked cofolding baselines like AF3 or ESMFold2, or a simpler baseline like GNINA.
 
 So I ran GPT-6 docking myself, and it kinda changed how I think about these results (at the cost of $1600 💸).
 
@@ -31,7 +31,7 @@ So I ran GPT-6 docking myself, and it kinda changed how I think about these resu
 
 I first reproduced the blind docking result on a PoseBusters subset of 40 cases.[^pb-budget]
 
-Here GPT is provided RDKit, NumPy and SciPy but no internet access. Using RDKit agent can generate conformers and calculate contacts/energies.
+Here GPT is provided RDKit, NumPy and SciPy but no internet access. Using RDKit, agent can generate conformers and calculate contacts/energies.
 
 GPT 6 Astra **did outperform** DiffDock-L on this subset, and to my surprise, it performed similarly to ESMFold2[^esmfold2] and GNINA[^gnina]. At ligand RMSD ≤2 Å, the success counts were 26/40 for Astra, 20/40 for DiffDock-L, 24/40 for ESMFold2 (**cofolding**[^cofolding], not docking), and 28/40 for GNINA.
 
@@ -53,7 +53,7 @@ Still, Astra is probably not the financially smart choice here: about **$3.64** 
 
 We all know cofolding models can memorize what's in their training data ([Runs N’ Poses](https://www.nature.com/articles/s41594-026-01797-5)), but the relationship is not clear-cut. There are still successes in dissimilar pockets and failures in familiar ones. Models can also [put allosteric ligands in the orthosteric site](https://www.sciencedirect.com/science/article/pii/S2667318525000121) even for in-distribution proteins. And states absolutely seen during training are often poorly sampled, even for protein families that are everywhere in the PDB, like GPCRs and kinases ([ConforNets](https://arxiv.org/abs/2604.18559)).
 
-When using LLM, memorization can be quite explicit. I made GPT 6 write a detailed report about its decisions, then asked Luna to audit the saved reports and tool records. The audit flagged **protein family recognition in 80%, remembered binding site residues in 45%, and remembered interactions in 50% of cases**.
+When using LLM, memorization can be quite explicit. (And I think it's nice.) I made GPT 6 write a detailed report about its decisions, then asked Luna to audit the saved reports and tool records. The audit flagged **protein family recognition in 80%, remembered binding site residues in 45%, and remembered interactions in 50% of cases**.
 
 For example:
 
@@ -64,10 +64,9 @@ These are Astra's own words verbatim. (This is its own explanation, not hidden i
 
 ### **OpenBind tests generalization**
 
-But PoseBusters was not particularly selected for low homology. 40 of 40 are deposited in PDB before GPT 6's training cutoff, and 11 of 40 before ESMFold2's training cutoff too.
+Now I wanted to test more low-homology, post training cutoff protein. PoseBusters cases was not particularly selected for low homology; 40 of 40 are deposited in PDB before GPT 6's training cutoff, and 11 of 40 before ESMFold2's training cutoff too.
 
-Then let's try a more recent dataset. [OpenBind’s first release](https://openbind.uk/news/blog-openbinds-first-release-a-structure-affinity-dataset-for-structure-based-ai/), on May 5, 2026, contains 925 crystallographic binding events to CVA16 2A protease across 699 compounds.
-OpenBind also reports low pocket similarity to public structures predating the usual training cutoff of cofolding models.
+So I turned to [OpenBind](https://openbind.uk/news/blog-openbinds-first-release-a-structure-affinity-dataset-for-structure-based-ai/) (released May 5, 2026), contains 925 crystallographic binding events to CVA16 2A protease across 699 compounds. OpenBind also reports low pocket similarity to public structures predating the usual training cutoff of cofolding models.
 
 I chose 50 compounds to cover the most diverse ligand placements and binding regions in the available set.
 
@@ -121,7 +120,7 @@ So what if we scale that up? I asked Astra for 100 ranked poses with a higher to
 
 <!-- OPENBIND_ITS_COMPARISON_END -->
 
-More samples do help. Across 1 → 10 → 100 poses, Astra's median oracle RMSD falls from 18.80 → 4.41 → 3.70 Å; AF3 goes from 8.04 → 7.96 → 3.78 Å. At 100 poses their median RMSDs are similar, and lDDT-PLI slightly higher in Astra, but AF3 has more cases that passes success criterion: 4/10, versus 2/10 for Astra. But I think this is still quite impressive, because as far as I know cofolding shows weaker scaling than antibody-antigen structure prediction and no open models were as good as AF3 until recently.
+More samples do help. Across 1 → 10 → 100 poses, Astra's median oracle RMSD falls steeply from 18.80 → 4.41 → 3.70 Å; AF3 goes from 8.04 → 7.96 → 3.78 Å. At 100 poses their median RMSDs are similar, and lDDT-PLI slightly higher in Astra, but AF3 has more cases that passes success criterion: 4/10, versus 2/10 for Astra. But I think this is still quite impressive, because as far as I know cofolding shows weaker scaling than antibody-antigen structure prediction and no open models were as good as AF3 until recently.
 
 <div id="its-structures" class="its-structure-carousel">
 {% include figure.liquid path="assets/its_structure_comparison/scenes/A71EV2A-x0473a/figure.png" class="img-fluid rounded" zoomable=true %}
@@ -131,9 +130,10 @@ Still, this is all oracle top-1 and ranking is poor for both Astra and AF3.
 
 ### **Remarks**
 
-Yes, they all memorize, and generalization is still a problem. No joke, I would expect a trillion-parameter model to memorize more than a million-parameter one.
+Yes, they all memorize, and generalization is still a problem. No joke, I would expect a trillion-parameter model to memorize more than a (hundred or ten) million-parameter one.
 
-But the OpenBind results make me more convinced of GPT-6's capabilities. They suggest it can combine pattern matching with biophysical reasoning, even when memorization alone is not enough. And it can explain its choices and be prompted to question its assumptions...
+But the OpenBind results make me more convinced of GPT-6's capabilities. They suggest it can combine memorization with biophysical reasoning. 
+When it memorizes, it shows, and it can be prompted to not to do so. 🤨
 
 ### **Data**
 
